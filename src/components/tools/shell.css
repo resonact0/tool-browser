@@ -1,0 +1,303 @@
+/* Page shell of the Tool Browser: home, top bar, inspector, live build.
+   Tokens come from globals.css. Every class here starts with "tb-". */
+
+/* ---------- Tool page frame ---------- */
+
+.tb-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+.tb-stage {
+  position: relative;
+  height: 55dvh;
+  min-height: 320px;
+  flex: none;
+  overflow: hidden;
+}
+.tb-inspector {
+  background: var(--paper);
+  border-top: 1px solid var(--hair-2);
+  flex: 1;
+}
+@media (min-width: 1024px) {
+  .tb-page {
+    display: grid;
+    /* Top bar, versions, stage. From 1280px the versions move into the left column. */
+    grid-template: 64px auto minmax(0, 1fr) / auto minmax(0, 1fr) 408px;
+    height: 100dvh;
+    overflow: hidden;
+  }
+  .tb-page > header {
+    grid-area: 1 / 1 / 2 / 3;
+  }
+  .tb-stage {
+    grid-area: 3 / 1 / 4 / 3;
+    height: auto;
+    min-height: 0;
+  }
+  .tb-inspector {
+    grid-area: 1 / 3 / 4 / 4;
+    border-top: 0;
+    border-left: 1px solid var(--hair-2);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--stone) transparent;
+  }
+}
+
+/* ---------- Earlier versions: one line until opened. Then a row on small screens, a rail on the left from 1280px ---------- */
+
+.tb-versions {
+  flex: none;
+  min-width: 0;
+}
+.tb-versions-toggle {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 36px;
+  margin-left: 12px;
+  padding: 0 8px 0 12px;
+  border-radius: 9999px;
+  font-size: 13px;
+  color: var(--ink-3);
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+.tb-versions-toggle svg {
+  width: 12px;
+  height: 12px;
+  transition: transform 200ms var(--ease-out);
+}
+.tb-versions-toggle[aria-expanded="true"] svg {
+  transform: rotate(90deg);
+}
+@media (hover: hover) {
+  .tb-versions-toggle:hover {
+    background: var(--bone);
+    color: var(--ink);
+  }
+}
+.tb-versions ol[hidden] {
+  display: none;
+}
+.tb-versions ol:not([hidden]) {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  padding: 2px 16px 8px;
+  scrollbar-width: none;
+}
+.tb-versions ol::-webkit-scrollbar {
+  display: none;
+}
+.tb-versions-note {
+  display: none;
+}
+.tb-version {
+  position: relative; /* holds its hidden text, which would otherwise widen the page */
+  display: grid;
+  grid-template-columns: 9px minmax(0, 1fr);
+  column-gap: 10px;
+  align-items: start;
+  width: max-content;
+  max-width: 210px;
+  padding: 7px 14px 7px 10px;
+  border-radius: var(--radius-md);
+  transition: background-color 150ms ease;
+}
+.tb-version[aria-current] {
+  background: var(--lilac);
+}
+@media (hover: hover) {
+  .tb-version:not([aria-current]):hover {
+    background: var(--bone);
+  }
+}
+.tb-version-dot {
+  width: 9px;
+  height: 9px;
+  margin-top: 5px;
+  border: 1.5px solid var(--olive);
+  border-radius: 50%;
+}
+.tb-version-dot[data-saved] {
+  background: var(--olive);
+}
+.tb-version[aria-current] .tb-version-dot {
+  border-color: var(--lilac-ink);
+}
+.tb-version[aria-current] .tb-version-dot[data-saved] {
+  background: var(--lilac-ink);
+}
+.tb-version-dot[data-live] {
+  animation: breathe 2.6s ease-in-out infinite;
+}
+@media (min-width: 1024px) {
+  .tb-versions {
+    grid-area: 2 / 1 / 3 / 3;
+  }
+}
+@media (min-width: 1280px) {
+  .tb-versions-toggle {
+    margin-left: 16px;
+  }
+  .tb-versions[data-open] {
+    grid-area: 2 / 1 / 4 / 2;
+    width: 212px;
+    padding-bottom: 20px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--stone) transparent;
+  }
+  .tb-versions-note {
+    display: block;
+    padding: 0 12px 0 28px;
+  }
+  .tb-versions ol:not([hidden]) {
+    flex-direction: column;
+    gap: 2px;
+    padding: 6px 0 0 16px;
+    overflow: visible;
+  }
+  .tb-version {
+    width: auto;
+    max-width: none;
+    padding: 8px 12px;
+  }
+  .tb-page:has(.tb-versions[data-open]) .tb-stage {
+    grid-area: 2 / 2 / 4 / 3;
+  }
+}
+
+/* Changing what the inspector shows: quick and soft. */
+.tb-swap {
+  animation: tb-swap 180ms var(--ease-out);
+}
+@keyframes tb-swap {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+.tb-arrive {
+  animation: rise-in 420ms var(--ease-out) backwards;
+}
+
+/* ---------- Search ---------- */
+
+.tb-field {
+  border: 1px solid var(--hair);
+  background: #fff;
+  transition:
+    border-color 200ms ease,
+    box-shadow 300ms ease,
+    background-color 200ms ease;
+}
+.tb-field:focus-within {
+  border-color: var(--lilac-deep);
+  box-shadow: 0 0 0 4px var(--lilac-soft);
+}
+.tb-field input {
+  outline: none;
+  background: transparent;
+}
+.tb-field input::placeholder {
+  color: var(--ink-3);
+  opacity: 1;
+}
+.tb-field-quiet:not(:focus-within) {
+  background: var(--paper);
+  border-color: var(--hair-2);
+}
+@media (hover: hover) {
+  .tb-field-quiet:not(:focus-within):hover {
+    border-color: var(--hair);
+  }
+}
+
+/* ---------- Shelf ---------- */
+
+.tb-tile {
+  border-radius: var(--radius-xl);
+  background: var(--paper);
+  /* A drawing must never reach outside its tile and take clicks meant for the page. */
+  overflow: hidden;
+  transition: background-color 300ms ease;
+}
+.tb-layer {
+  transition: transform 520ms var(--ease-out);
+}
+@media (hover: hover) {
+  .tb-tile:hover {
+    background: var(--bone);
+  }
+  .tb-tile:hover .tb-layer {
+    transform: translate(calc(var(--d) * 5px), calc(var(--d) * -7px));
+  }
+}
+.tb-tile:focus-visible .tb-layer {
+  transform: translate(calc(var(--d) * 5px), calc(var(--d) * -7px));
+}
+
+/* ---------- Waiting for text: one slow light over calm lines ---------- */
+
+.tb-wait {
+  display: block;
+  height: 0.72em;
+  margin-block: 0.4em;
+  border-radius: 99px;
+  background: linear-gradient(100deg, transparent 35%, rgba(255, 255, 255, 0.85) 50%, transparent 65%) 0 0 / 250% 100%
+    var(--bone);
+  animation: tb-light 2.8s ease-in-out infinite;
+}
+@keyframes tb-light {
+  from {
+    background-position: 120% 0;
+  }
+  to {
+    background-position: -120% 0;
+  }
+}
+
+.tb-dot {
+  display: inline-block;
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.tb-dot-live {
+  background: var(--lilac-deep);
+  animation: breathe 2.6s ease-in-out infinite;
+}
+
+/* The finished note holds for a few seconds, then leaves. */
+.tb-note {
+  animation:
+    fade-in 300ms ease,
+    fade-in 900ms ease 6s reverse forwards;
+}
+
+.tb-chips {
+  scrollbar-width: none;
+}
+/* When the drawing shows its own labels (a wide tablet), this row would say the same thing twice. */
+.tb-page:has(.stage:is([data-labels="full"], [data-labels="compact"])) .tb-chips {
+  display: none;
+}
+.tb-chips::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tb-wait {
+    animation: none;
+  }
+  .tb-layer {
+    transition: none;
+  }
+}

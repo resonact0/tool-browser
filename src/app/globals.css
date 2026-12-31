@@ -1,0 +1,252 @@
+@import "tailwindcss";
+
+/*
+ * Tool Browser: "the paper side" of Resonant Glass.
+ *
+ * Resonact's app is light paper ink on a sunlit olive ground. This is the same
+ * system turned over: olive ink on a sheet of paper, like a museum plate. Same
+ * two voices (Quicksand display, Hanken Grotesk body), same three signals
+ * (lilac, sage, warm), same soft radii and slow motion. Token names match the
+ * Resonact app's globals.css where the meaning matches, so this moves over
+ * without a rename.
+ */
+
+@theme inline {
+  --font-sans: var(--font-hanken);
+  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-quicksand);
+  --font-heading: var(--font-display);
+
+  --color-sheet: var(--sheet);
+  --color-bone: var(--bone);
+  --color-stone: var(--stone);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-ink-4: var(--ink-4);
+  --color-hair: var(--hair);
+  --color-hair-2: var(--hair-2);
+  --color-lilac: var(--lilac);
+  --color-lilac-deep: var(--lilac-deep);
+  --color-lilac-ink: var(--lilac-ink);
+  --color-lilac-soft: var(--lilac-soft);
+  --color-sage: var(--sage);
+  --color-warm: var(--warm);
+  --color-olive: var(--olive);
+  --color-olive-deep: var(--olive-deep);
+  --color-button: var(--button);
+  --color-paper: var(--paper);
+
+  /* Same radius scale as the Resonact app. */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+  --radius-2xl: 30px;
+  --radius-3xl: 30px;
+  --radius-4xl: 40px;
+}
+
+:root {
+  /* Ground */
+  --sheet: #fcfbf6; /* the page: clean warm white */
+  --paper: #f8f7ef; /* Resonact's paper, for raised fills */
+  --bone: #f1efe4; /* quiet panels, chips at rest */
+  --stone: #d5d4c0; /* edges of cut-out layers, dividers that need weight */
+
+  /* Ink (deep olive, never black). Measured contrast: ink-2 is 6.7:1 on --sheet; ink-3 is 5.0 on --sheet, 4.9 on --paper, 4.7 on --bone. */
+  --ink: #2f3320;
+  --ink-2: rgba(47, 51, 32, 0.8);
+  --ink-3: rgba(47, 51, 32, 0.7); /* meta, eyebrows: the lowest tier that still carries small text (4.5:1 everywhere) */
+  --ink-4: rgba(47, 51, 32, 0.36); /* ticks, placeholders, leader lines: never text */
+  --hair: rgba(47, 51, 32, 0.14);
+  --hair-2: rgba(47, 51, 32, 0.08);
+
+  /* Signals: each has one job (Resonact DESIGN.md). */
+  --lilac: #d9cbf7; /* fills: selection, "where the work happens" */
+  --lilac-deep: #a98fe6; /* strokes, dots, rings on light */
+  --lilac-ink: #6b52b5; /* lilac as small text on paper (5.8:1) */
+  --focus: #8b6fdc; /* the keyboard focus ring: lilac deep enough to be seen (3.7:1) */
+  --lilac-soft: rgba(169, 143, 230, 0.14);
+  --sage: #bcd0a4; /* done, cached, instant */
+  --warm: #e6c79a; /* needs attention */
+  --olive: #8e926a;
+  --olive-deep: #5c613f;
+  --button: #3b3f26; /* the primary pill: Resonact's olive ink, with paper text */
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  * {
+    border-color: var(--hair);
+  }
+
+  html {
+    font-family: var(--font-sans), sans-serif;
+    background: var(--sheet);
+    color: var(--ink);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    min-height: 100dvh;
+    background: var(--sheet);
+    color: var(--ink);
+  }
+
+  /* Display voice (Quicksand) reads best at 600; a weight utility still wins. */
+  .font-display,
+  .font-heading {
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background: var(--lilac);
+    color: var(--ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  button {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  /* Eyebrow / meta: Hanken caps, tracked (same role as the app's eyebrows). */
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+
+  /* The primary pill: Resonact's paper button, turned over for a paper ground.
+     On hover it warms toward lilac and a soft halo opens. No lift, no twitch. */
+  .btn-ink {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: 9999px;
+    background: var(--button);
+    color: var(--paper);
+    font-weight: 500;
+    transition:
+      transform 120ms ease,
+      box-shadow 400ms ease,
+      background-color 300ms ease;
+  }
+  @media (hover: hover) {
+    .btn-ink:hover {
+      background: #454a2d;
+      box-shadow:
+        0 0 0 5px rgba(169, 143, 230, 0.18),
+        0 14px 30px -12px rgba(169, 143, 230, 0.7);
+    }
+  }
+  .btn-ink:active {
+    transform: scale(0.985);
+  }
+  .btn-ink:disabled {
+    background: var(--stone);
+    color: var(--ink-3);
+    box-shadow: none;
+    cursor: default;
+  }
+
+  /* Quiet pill: chips, secondary actions. */
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border-radius: 9999px;
+    border: 1px solid var(--hair);
+    background: transparent;
+    color: var(--ink-2);
+    transition:
+      background-color 200ms ease,
+      border-color 200ms ease,
+      color 200ms ease;
+  }
+  @media (hover: hover) {
+    .pill:hover {
+      background: var(--bone);
+      color: var(--ink);
+    }
+  }
+
+  /* A working word: one soft lilac light passes across it (the app's "resonant-glint"). */
+  .glint {
+    background: linear-gradient(90deg, var(--ink-3) 35%, var(--lilac-deep) 50%, var(--ink-3) 65%) 0 0 / 250% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: glint 2.8s ease-in-out infinite;
+  }
+}
+
+@keyframes glint {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+
+/* Dot of light: the app's status dot. Breathes while something runs. */
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.82);
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* The system breathes, it never twitches: hold still for reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+  .glint {
+    animation: none;
+    background: none;
+    color: var(--ink-3);
+  }
+}

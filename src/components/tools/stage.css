@@ -1,0 +1,305 @@
+/* The stage. The engine moves things; this only colours and fades them. */
+
+.stage {
+  --labels: 0;
+  position: relative;
+  overflow: hidden;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  cursor: grab;
+}
+.stage[data-dragging] {
+  cursor: grabbing;
+}
+.stage:focus-visible {
+  outline-offset: -4px;
+  border-radius: var(--radius-lg);
+}
+.stage-drawing {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+/* Server-rendered but not measured: only the assembled pose may show. */
+.stage:not([data-ready]) :is(.stage-edge, .stage-light, .stage-leaders, .stage-label, .stage-controls),
+.stage:not([data-ready])[data-wait] .stage-drawing {
+  visibility: hidden;
+}
+
+/* Light on the paper */
+.stage-light {
+  pointer-events: none;
+}
+.stage[data-building] [data-glow] ellipse {
+  animation: stage-breathe 4.5s ease-in-out infinite;
+}
+@keyframes stage-breathe {
+  50% {
+    transform: scale(0.86);
+  }
+}
+
+/* Layers */
+.stage-layer {
+  transition: opacity 260ms ease;
+}
+.stage-layer[data-emphasis="dim"] {
+  opacity: 0.34;
+}
+.stage-layer[data-emphasis="ghosted"] {
+  opacity: 0.14;
+}
+.stage-layer[data-emphasis="veiled"] {
+  opacity: 0.09;
+}
+.stage-face {
+  cursor: pointer;
+}
+.stage[data-dragging] .stage-face {
+  cursor: grabbing;
+}
+.stage-edge,
+.stage-halo {
+  pointer-events: none;
+}
+.stage-edge * {
+  fill: #c3c2ab;
+  stroke: #c3c2ab;
+}
+.stage-edge [fill="none"] {
+  fill: none;
+}
+.stage-edge [stroke="none"] {
+  stroke: none;
+}
+.stage-halo {
+  opacity: 0.5;
+  animation: stage-halo-in 320ms ease both;
+}
+.stage-halo * {
+  fill: none;
+  stroke: var(--lilac-deep);
+  stroke-width: 9;
+  stroke-linejoin: round;
+  stroke-opacity: 1;
+}
+@keyframes stage-halo-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* A part we know about but have not drawn yet */
+.stage-ghost {
+  cursor: pointer;
+  animation:
+    fade-in 500ms ease backwards,
+    stage-shimmer 3.6s ease-in-out infinite;
+  transition: opacity 450ms ease;
+}
+.stage-ghost rect {
+  fill: var(--olive);
+  fill-opacity: 0.07;
+  stroke: var(--olive);
+  stroke-opacity: 0.7;
+  stroke-width: 1.1;
+  stroke-dasharray: 5 5;
+}
+.stage-ghost[data-gone] {
+  opacity: 0;
+  animation: none;
+  pointer-events: none;
+}
+@keyframes stage-shimmer {
+  50% {
+    opacity: 0.45;
+  }
+}
+.stage-landing {
+  animation: fade-in 420ms ease-out backwards;
+}
+
+/* Leaders and labels */
+.stage-leaders {
+  pointer-events: none;
+  opacity: var(--labels);
+}
+.stage-leader {
+  opacity: var(--dip, 1);
+  transition: opacity 260ms ease;
+}
+.stage-leader path {
+  fill: none;
+}
+.stage-leader path:first-child {
+  stroke: var(--sheet);
+  stroke-width: 3;
+  stroke-opacity: 0.6;
+}
+.stage-leader path:nth-child(2) {
+  stroke: rgba(47, 51, 32, 0.42);
+  stroke-width: 1;
+  transition: stroke 200ms ease;
+}
+.stage-leader circle {
+  fill: var(--ink);
+  stroke: var(--sheet);
+  stroke-width: 1.5;
+  transition: fill 200ms ease;
+}
+.stage-leader[data-emphasis="dim"] {
+  opacity: 0.3;
+}
+.stage-leader:is([data-emphasis="lit"], [data-emphasis="selected"]) path:nth-child(2) {
+  stroke: var(--lilac-ink);
+}
+.stage-leader:is([data-emphasis="lit"], [data-emphasis="selected"]) circle {
+  fill: var(--lilac-ink);
+}
+
+.stage[data-quiet] :is(.stage-label, .stage-leaders) {
+  visibility: hidden;
+}
+.stage-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 9999px;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+  opacity: calc(var(--labels) * var(--dip, 1));
+  transition:
+    background-color 200ms ease,
+    color 200ms ease;
+}
+/* No number yet (the part list is still coming in): no gap either. */
+.stage-label > span:first-child:empty {
+  display: none;
+}
+.stage-label > span:first-child {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--ink-3);
+  transition: color 200ms ease;
+}
+.stage-label[data-emphasis="dim"] {
+  color: var(--ink-3);
+}
+.stage-label[data-emphasis="lit"] {
+  background: var(--lilac-soft);
+}
+.stage-label[data-emphasis="selected"] {
+  background: var(--lilac);
+}
+.stage-label:is([data-emphasis="lit"], [data-emphasis="selected"]) {
+  z-index: 1;
+}
+.stage-label:is([data-emphasis="lit"], [data-emphasis="selected"]) > span:first-child {
+  color: var(--ink-2);
+}
+/* Tight rails: numbers only, the name opens on hover. */
+.stage[data-labels="compact"] .stage-label:is([data-emphasis="rest"], [data-emphasis="dim"]) > span:last-child {
+  display: none;
+}
+.stage[data-labels="compact"] .stage-label:is([data-emphasis="lit"], [data-emphasis="selected"]) {
+  background: var(--lilac);
+}
+
+/* Together / apart */
+.stage-controls {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  transform: translateX(-50%);
+  cursor: default;
+  transition: opacity 300ms ease;
+}
+.stage-controls[data-off] {
+  opacity: 0;
+  visibility: hidden;
+}
+.stage-controls button {
+  height: 40px;
+  padding: 0 10px;
+  border-radius: 9999px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-3);
+  transition:
+    color 200ms ease,
+    opacity 260ms ease;
+}
+@media (hover: hover) {
+  .stage-controls button:hover {
+    color: var(--ink);
+  }
+}
+.stage-reset {
+  position: absolute;
+  left: 100%;
+  opacity: 0;
+  visibility: hidden;
+}
+.stage[data-turned] .stage-reset {
+  opacity: 1;
+  visibility: visible;
+}
+.stage-slider {
+  appearance: none;
+  width: 116px;
+  height: 36px;
+  background: transparent;
+  cursor: pointer;
+  touch-action: none;
+  border-radius: 9999px;
+}
+.stage-slider::-webkit-slider-runnable-track {
+  height: 2px;
+  border-radius: 2px;
+  background: var(--stone);
+}
+.stage-slider::-moz-range-track {
+  height: 2px;
+  border-radius: 2px;
+  background: var(--stone);
+}
+.stage-slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -6px;
+  border-radius: 50%;
+  background: var(--button);
+  box-shadow: 0 0 0 0 var(--lilac-soft);
+  transition: box-shadow 250ms ease;
+}
+.stage-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--button);
+}
+.stage-slider:is(:hover, :active)::-webkit-slider-thumb {
+  box-shadow: 0 0 0 6px rgba(169, 143, 230, 0.22);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage:not([data-ready]) .stage-drawing {
+    visibility: hidden;
+  }
+}
