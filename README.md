@@ -9,6 +9,10 @@ It runs on your own computer and uses your own Claude Code login. A tool is
 taken apart by AI once. After that it is saved, so it opens at once and no AI
 runs. A set of saved tools comes with the repo.
 
+[![Watch: Take Anything Apart, a 70-second tour of the Tool Browser](https://img.youtube.com/vi/xGH_pbacTG8/maxresdefault.jpg)](https://youtu.be/xGH_pbacTG8)
+
+[Watch the 70-second video on YouTube](https://youtu.be/xGH_pbacTG8).
+
 ## Run it
 
 You need:
