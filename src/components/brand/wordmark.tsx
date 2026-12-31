@@ -1,6 +1,6 @@
 import type { SVGProps } from "react";
 
-/** The Resonact mark (same paths as the app's resonact-logo.tsx). */
+/** The Resonact mark. */
 export function ResonactMark(props: SVGProps<SVGSVGElement>) {
   return (
     <svg
@@ -20,18 +20,20 @@ export function ResonactMark(props: SVGProps<SVGSVGElement>) {
 }
 
 /**
- * The Resonact logo on paper: the lilac mark + "reson" in olive ink + lilac
- * "act". Same lockup as the app's Wordmark (Quicksand 530, "act" 410,
- * tracking -0.035em, everything in em), with the colours turned over for a
- * light ground. Size it with one text-[Npx] class.
+ * The Resonact logo on paper (the lilac mark + "reson" in olive ink + lilac
+ * "act") with a "tool browser" tag beside it. Size the logo with one
+ * text-[Npx] class; the tag keeps its own size.
  */
-export function Wordmark({ className = "" }: { className?: string }) {
+export function Wordmark({ className = "", tagClassName = "" }: { className?: string; tagClassName?: string }) {
   return (
-    <span
-      className={`inline-block whitespace-nowrap font-display text-[25px] leading-none tracking-[-0.035em] text-ink [font-weight:530] ${className}`}
-    >
-      <ResonactMark aria-hidden className="inline-block size-[1.01em] align-[-0.03em] text-lilac-deep" />
-      reson<span className="text-lilac-ink [font-weight:410]">act</span>
+    <span className="inline-flex items-center gap-2.5 whitespace-nowrap">
+      <span
+        className={`inline-block font-display text-[25px] leading-none tracking-[-0.035em] text-ink [font-weight:530] ${className}`}
+      >
+        <ResonactMark aria-hidden className="inline-block size-[1.01em] align-[-0.03em] text-lilac-deep" />
+        reson<span className="text-lilac-ink [font-weight:410]">act</span>
+      </span>
+      <span className={`rounded-full bg-bone px-2.5 py-1 text-[12px] font-medium leading-none text-ink-2 ${tagClassName}`}>tool browser</span>
     </span>
   );
 }

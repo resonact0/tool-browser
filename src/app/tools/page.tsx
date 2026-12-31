@@ -8,7 +8,7 @@ import { toSlug, toolHref } from "@/lib/tools/slug";
 import { listTools } from "@/lib/tools/store";
 
 export const metadata: Metadata = {
-  title: { absolute: "Take anything apart · Resonact" },
+  title: { absolute: "Take anything apart · Resonact Tool Browser" },
 };
 
 export default async function ToolsHome({ searchParams }: PageProps<"/tools">) {
@@ -21,11 +21,10 @@ export default async function ToolsHome({ searchParams }: PageProps<"/tools">) {
 
   return (
     <div className="flex min-h-dvh flex-col">
-      <header className="flex h-16 flex-none items-center gap-3 px-5 lg:px-7">
-        <Link href="/tools" aria-label="Resonact tools, home" className="rounded-md">
+      <header className="flex h-16 flex-none items-center px-5 lg:px-7">
+        <Link href="/tools" aria-label="Resonact Tool Browser, home" className="rounded-md">
           <Wordmark className="text-[21px] lg:text-[23px]" />
         </Link>
-        <span className="rounded-full bg-bone px-2.5 py-1 text-[12px] font-medium leading-none text-ink-2">Tools</span>
       </header>
       <main className="mx-auto w-full max-w-[1080px] flex-1 px-5 pb-20 pt-[clamp(40px,11vh,120px)]">
         <h1 className="text-balance text-center font-display text-[38px] leading-[1.08] sm:text-[56px]">

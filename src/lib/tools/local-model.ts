@@ -1,16 +1,14 @@
 /**
- * Local AI mode: a language model played by headless Claude Code (`claude -p`)
- * on the developer's own Claude Code login, so a build costs no API money.
- *
- * Same idea as the Resonact app's local AI mode (ADR 0109 there), in one file
- * and with no server in between: each call starts one `claude -p`, with our
+ * A language model played by headless Claude Code (`claude -p`) on this
+ * machine's own Claude Code login, so no API key is needed. There is no server
+ * in between: each call starts one `claude -p`, with our
  * system prompt in place of Claude Code's, no tools, no settings, no MCP, in an
  * empty temp folder. Structured output uses `--json-schema`, and is streamed
  * token by token (`--include-partial-messages`), so the AI SDK's
- * `partialOutputStream` works here exactly as it does on the real API.
+ * `partialOutputStream` works here exactly as it does on an API model.
  *
- * It is an AI SDK `LanguageModelV4`, so the pipeline code is the same in every
- * mode: only the `model:` it is handed changes (see model.ts).
+ * It is an AI SDK `LanguageModelV4`, so the pipeline code does not know it is
+ * talking to Claude Code (see model.ts).
  *
  * No project imports and no `server-only` here, so Node can run this file
  * directly in a test script.

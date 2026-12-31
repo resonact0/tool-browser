@@ -4,7 +4,7 @@ import { Wordmark } from "@/components/brand/wordmark";
 export default function ToolNotFound() {
   return (
     <main className="mx-auto max-w-[560px] px-6 pt-[18vh]">
-      <Link href="/tools" aria-label="Resonact tools, home">
+      <Link href="/tools" aria-label="Resonact Tool Browser, home">
         <Wordmark />
       </Link>
       <h1 className="mt-10 font-display text-[36px] leading-tight">We could not read that name.</h1>

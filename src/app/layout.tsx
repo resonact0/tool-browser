@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist_Mono, Hanken_Grotesk, Quicksand } from "next/font/google";
 import "./globals.css";
 
-// Resonant Glass, two voices (same fonts and variable names as the Resonact app).
+// Two voices.
 // Hanken Grotesk: body and UI. Quicksand: the display voice.
 const hankenGrotesk = Hanken_Grotesk({
   subsets: ["latin"],
@@ -26,7 +26,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: { default: "Tool Browser · Resonact", template: "%s · Resonact" },
+  title: { default: "Resonact Tool Browser", template: "%s · Resonact Tool Browser" },
   description: "Type any tool. See its parts, what they are made of, and how each one got here.",
 };
 

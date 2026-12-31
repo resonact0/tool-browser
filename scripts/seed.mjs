@@ -1,5 +1,5 @@
 // Fill the cache by asking the running dev server for each tool, one at a time.
-// (Local mode shares one Claude Code plan. SEED_PARALLEL=2 is fine on the paid API.)
+// (Builds share one Claude Code plan, so SEED_PARALLEL above 1 spends it faster.)
 // Usage: node scripts/seed.mjs [--fresh] [names...]
 import { toSlug } from "../src/lib/tools/slug.ts";
 

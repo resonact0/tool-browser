@@ -21,7 +21,7 @@ export type Question<T> = {
 /** The model declined to answer. Asking again will not help. */
 export class ModelRefusal extends Error {}
 
-/** The Claude Code plan is used up (local mode). Every other call would fail too. */
+/** The Claude Code plan is used up. Every other call would fail too. */
 export class UsageLimit extends Error {}
 
 function settings<T>({ system, prompt, schema, build, stop, maxOutputTokens = 8_000 }: Question<T>) {

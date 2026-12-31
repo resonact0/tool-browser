@@ -8,9 +8,8 @@ import type { Tool } from "./types";
  * The cache of tools already taken apart. Once a tool is here, no AI runs for
  * it again.
  *
- * Prototype storage: one JSON file per tool in data/tools/, plus a copy in
- * memory. When this moves into the Resonact app, keep these four functions and
- * swap the body for a Prisma table (slug primary key, json column).
+ * Storage is one JSON file per tool in data/tools/, plus a copy in memory. To
+ * use a database instead, keep the exported functions and swap their bodies.
  */
 
 const DIR = path.join(process.cwd(), "data", "tools");

@@ -3,12 +3,9 @@
 /*
  * Tool Browser: "the paper side" of Resonant Glass.
  *
- * Resonact's app is light paper ink on a sunlit olive ground. This is the same
- * system turned over: olive ink on a sheet of paper, like a museum plate. Same
- * two voices (Quicksand display, Hanken Grotesk body), same three signals
- * (lilac, sage, warm), same soft radii and slow motion. Token names match the
- * Resonact app's globals.css where the meaning matches, so this moves over
- * without a rename.
+ * Olive ink on a sheet of paper, like a museum plate. Two voices (Quicksand
+ * display, Hanken Grotesk body), three signals (lilac, sage, warm), soft radii
+ * and slow motion.
  */
 
 @theme inline {
@@ -37,7 +34,7 @@
   --color-button: var(--button);
   --color-paper: var(--paper);
 
-  /* Same radius scale as the Resonact app. */
+  /* Radius scale. */
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 16px;
@@ -50,7 +47,7 @@
 :root {
   /* Ground */
   --sheet: #fcfbf6; /* the page: clean warm white */
-  --paper: #f8f7ef; /* Resonact's paper, for raised fills */
+  --paper: #f8f7ef; /* paper, for raised fills */
   --bone: #f1efe4; /* quiet panels, chips at rest */
   --stone: #d5d4c0; /* edges of cut-out layers, dividers that need weight */
 
@@ -62,7 +59,7 @@
   --hair: rgba(47, 51, 32, 0.14);
   --hair-2: rgba(47, 51, 32, 0.08);
 
-  /* Signals: each has one job (Resonact DESIGN.md). */
+  /* Signals: each has one job. */
   --lilac: #d9cbf7; /* fills: selection, "where the work happens" */
   --lilac-deep: #a98fe6; /* strokes, dots, rings on light */
   --lilac-ink: #6b52b5; /* lilac as small text on paper (5.8:1) */
@@ -72,7 +69,7 @@
   --warm: #e6c79a; /* needs attention */
   --olive: #8e926a;
   --olive-deep: #5c613f;
-  --button: #3b3f26; /* the primary pill: Resonact's olive ink, with paper text */
+  --button: #3b3f26; /* the primary pill: olive ink, with paper text */
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -118,7 +115,7 @@
 }
 
 @layer components {
-  /* Eyebrow / meta: Hanken caps, tracked (same role as the app's eyebrows). */
+  /* Eyebrow / meta: Hanken caps, tracked. */
   .eyebrow {
     font-size: 11px;
     font-weight: 600;
@@ -127,7 +124,7 @@
     color: var(--ink-3);
   }
 
-  /* The primary pill: Resonact's paper button, turned over for a paper ground.
+  /* The primary pill: a paper button, turned over for a paper ground.
      On hover it warms toward lilac and a soft halo opens. No lift, no twitch. */
   .btn-ink {
     position: relative;
@@ -183,7 +180,7 @@
     }
   }
 
-  /* A working word: one soft lilac light passes across it (the app's "resonant-glint"). */
+  /* A working word: one soft lilac light passes across it. */
   .glint {
     background: linear-gradient(90deg, var(--ink-3) 35%, var(--lilac-deep) 50%, var(--ink-3) 65%) 0 0 / 250% 100%;
     -webkit-background-clip: text;
@@ -202,7 +199,7 @@
   }
 }
 
-/* Dot of light: the app's status dot. Breathes while something runs. */
+/* Dot of light: the status dot. Breathes while something runs. */
 @keyframes breathe {
   0%,
   100% {

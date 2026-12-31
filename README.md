@@ -1,56 +1,73 @@
-# Tool browser (prototype)
+# Resonact Tool Browser
 
 Type any tool: a bicycle, an iPhone, Notion, a website. The page takes it apart
 into its main parts, drawn as layers you can turn and pull apart. Click a part to
 read what it does, what it is made of, and how it changed from one version to
 the next.
 
-A tool is taken apart by AI once. After that it is saved, so the next person
-gets it at once and no AI runs.
-
-This is a standalone prototype of a feature meant for resonact.ai. Routes,
-names and styles are chosen so it can move into the Resonact app later.
+It runs on your own computer and uses your own Claude Code login. A tool is
+taken apart by AI once. After that it is saved, so it opens at once and no AI
+runs. A set of saved tools comes with the repo.
 
 ## Run it
 
+You need:
+
+- [Node.js](https://nodejs.org) 22 or newer
+- [Claude Code](https://claude.com/claude-code), installed and signed in (the
+  `claude` command must work in your terminal)
+
 ```bash
+git clone https://github.com/resonact0/tool-browser.git
+cd tool-browser
 npm install
-npm run dev          # http://localhost:3411
+npm run dev
 ```
 
-You need the `claude` command (Claude Code) installed and signed in. That is all:
-in development every AI call runs on your own Claude Code login. No API key is
-used and nothing is billed to an API account.
+Open http://localhost:3411. For a faster, built version, use
+`npm run build && npm start` instead of `npm run dev`.
 
-Other commands:
+It has been tested on macOS. Windows and Linux have not been tested.
+
+## What it costs
+
+No API key is needed. Every AI call runs through your Claude Code login and
+counts against its usage limits. Taking apart one new tool makes about 11 calls,
+on Claude Opus by default, and takes about 40 seconds. Opening a saved tool
+costs nothing.
+
+To stretch your limits, copy `.env.example` to `.env.local` and set
+`LOCAL_AI_MAX_MODEL=sonnet`. The other settings are explained in that file.
+
+## Do not put it on the public internet
+
+This is made for one person on their own machine. It has no sign-in and no rate
+limit, so anyone who can reach the server can spend your usage. It listens on
+127.0.0.1 only; keep it that way unless you add your own protection.
+
+## Commands
 
 ```bash
 npm test             # sanitizer tests + build pipeline tests (no AI)
-npm run test:local   # safety check of local mode against the real Claude Code (three tiny calls)
+npm run test:local   # safety check against your real Claude Code (three tiny calls)
 npm run check        # checks every saved tool in data/tools
-npm run seed -- "Record player" "Figma"   # build tools through the running dev server
+npm run seed -- "Record player" "Figma"   # build tools through the running server
 npm run typecheck
 ```
 
-## Who plays the model
+## Using another model
 
-One file decides: `src/lib/tools/model.ts`.
+Claude Code is the only provider built in. `src/lib/tools/model.ts` is the one
+place that picks the model: return any
+[AI SDK](https://ai-sdk.dev) language model from `toolModel()` to use something
+else.
 
-| Mode | When | What runs |
-| --- | --- | --- |
-| `local` | default in development | Headless Claude Code (`claude -p`) on this machine, same model (`claude-opus-5-6`). Uses your Claude Code plan's limits. |
-| `gateway` | `TOOL_AI=gateway`, and always when deployed | The paid API through the Vercel AI Gateway. Needs `AI_GATEWAY_API_KEY`. |
-| `console` | next step, not built yet | The Claude API with a Claude Console key. Goes in as one more branch in `model.ts`. |
-
-Local mode is `src/lib/tools/local-model.ts`. It is an AI SDK language model, so
-the rest of the code is the same in every mode. Each call starts one
+`src/lib/tools/local-model.ts` is the Claude Code provider. Each call starts one
 `claude -p` with our system prompt, no tools, no settings, no MCP servers, in an
 empty temp folder, and with only the env vars Claude Code needs to sign in. The
 answer streams in piece by piece, so the page fills in live.
 
-A new tool takes about 40 seconds in local mode. Settings are in `.env.example`.
-
-### What keeps local mode safe
+## What keeps it safe
 
 The words a visitor types reach a program running on your machine, so:
 
@@ -59,7 +76,7 @@ The words a visitor types reach a program running on your machine, so:
   alone: attachments are off in the env, Read is denied in the settings, and
   every `@` in a prompt is broken with an invisible space. `npm run test:local`
   proves it with a canary file. Run it after updating Claude Code.
-- **This machine only.** The dev server listens on 127.0.0.1, not on your
+- **This machine only.** The server listens on 127.0.0.1, not on your
   network. The build API refuses requests that come from another website.
 - **Bounded.** At most four builds run at once, and a stopped call frees its
   slot and its process.
@@ -104,7 +121,7 @@ can be built this way, so nothing in the address reaches the model.
 ```
 src/lib/tools/
   types.ts        the Tool shape and the stream events (the contract)
-  model.ts        picks local or gateway
+  model.ts        picks the model
   local-model.ts  headless Claude Code as an AI SDK model
   ask.ts          one question, one typed answer; timeouts and usage limits
   prompts.ts      the four prompts and their schemas
@@ -120,16 +137,7 @@ src/components/tools/       stage (3D view), inspector, search, shelf
 data/tools/                 saved tools
 ```
 
-## Before this goes into the Resonact app
+## License
 
-- **Metering and sign-in.** There is no login and no rate limit here, so anyone
-  who can reach the server can start a build, and so can any link to a tool that
-  is not saved yet (a crawler following links would build each one). Resonact's
-  rule is that no AI call runs free: route builds through its metered calls.
-- **Storage.** `store.ts` writes JSON files. Keep its four functions and swap
-  the body for a database table (slug as key, one JSON column).
-- **Model seam.** Delete `model.ts` and call the app's `getLanguageModel()`,
-  which already makes the same local/API choice.
-- **Background work.** A build keeps going if the visitor leaves. On a
-  serverless host that needs `after()` or `waitUntil`.
-- **Data retention.** Opus 5.6 needs 30-day data retention on the API account.
+The code is under the [MIT License](LICENSE). The license does not cover the
+Resonact name and logo: if you publish a changed version, use your own.

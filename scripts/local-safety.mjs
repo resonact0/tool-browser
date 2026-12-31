@@ -1,4 +1,4 @@
-// Safety check for local mode: a file path typed with "@" must never reach the model.
+// Safety check for the Claude Code provider: a file path typed with "@" must never reach the model.
 // Claude Code attaches "@/some/file" to a prompt by default; local-model.ts turns that off.
 // This asks the real Claude Code (cheapest model) to repeat what it was given, with a
 // canary file named in the prompt, and fails if the canary comes back.

@@ -131,7 +131,7 @@ export function ToolView(props: ToolViewProps) {
       keep.delete("q");
       window.history.replaceState(null, "", `${toolPath(slug)}${keep.size ? `?${keep}` : ""}${hash}`);
     }
-    if (!initial) document.title = `${name}, taken apart · Resonact`;
+    if (!initial) document.title = `${name}, taken apart · Resonact Tool Browser`;
   }, [slug, name, initial]);
 
   useEffect(() => {
